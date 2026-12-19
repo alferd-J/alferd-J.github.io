@@ -400,9 +400,12 @@ h2.title span{color:var(--orange)}
   // CV
   if (ME.cv) { $('cvBtn').href = ME.cv; $('cvBtn').setAttribute('download',''); } else { $('cvBtn').style.display = 'none'; }
 
+  // Gmail compose link (opens Gmail with your email already filled in)
+  const gmailUrl = 'https://mail.google.com/mail/?view=cm&fs=1&to=' + encodeURIComponent(ME.email) + '&su=' + encodeURIComponent('Hiring inquiry from your portfolio');
+
   // socials
   const links = [
-    ['email', ME.email && 'mailto:' + ME.email, 'fa-solid fa-envelope', 'Email', 'Send me an email anytime'],
+    ['email', ME.email && gmailUrl, 'fa-solid fa-envelope', 'Email', 'Send me an email anytime'],
     ['linkedin', ME.linkedin, 'fa-brands fa-linkedin-in', 'LinkedIn', 'Connect and discuss opportunities'],
     ['github', ME.github, 'fa-brands fa-github', 'GitHub', 'Explore my projects and code'],
     ['whatsapp', ME.whatsapp, 'fa-brands fa-whatsapp', 'WhatsApp', 'Quick chat about your project'],
@@ -415,7 +418,7 @@ h2.title span{color:var(--orange)}
       <div class="ic"><i class="${l[2]}"></i></div>
       <div><h3>${l[3]}</h3><p>${l[0]==='email' ? esc(ME.email) : l[4]}</p></div>
     </a>`).join('');
-  $('ctaBtn').href = ME.email ? 'mailto:' + ME.email : '#';
+  $('ctaBtn').href = ME.email ? gmailUrl : '#'; $('ctaBtn').target = '_blank'; $('ctaBtn').rel = 'noopener';
 
   // stats
   $('stats').innerHTML = ME.stats.map(s => `<div class="stat"><b>${esc(s.num)}</b><small>${esc(s.label)}</small></div>`).join('');
