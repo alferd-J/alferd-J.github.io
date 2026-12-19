@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://alferd-j.github.io/sitemap.xml

@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>John Alferd Cabalida | Virtual Assistant</title>
+<meta name="claude:search" content="A dark, cinematic personal portfolio website for a virtual assistant and IT student, with glowing orange accents. Visitors see a hero with photo, services, featured projects with screenshots, and contact links. Similar to a developer or freelancer portfolio landing page.">
+<meta name="description" content="John Alferd Cabalida — Virtual Assistant & BSIT Student from Cagayan De Oro, Philippines.">
+<link rel="canonical" href="https://alferd-j.github.io/">
+<meta name="author" content="John Alferd Cabalida">
+<meta name="keywords" content="John Alferd Cabalida, Alferd Cabalida, alferd-J, Virtual Assistant Philippines, Cagayan de Oro virtual assistant, BSIT student portfolio">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://alferd-j.github.io/">
+<meta property="og:title" content="John Alferd Cabalida | Virtual Assistant">
+<meta property="og:description" content="Virtual Assistant & BSIT Student from Cagayan De Oro, Philippines. Customer support, admin, bookkeeping support and web work.">
+<meta property="og:image" content="https://alferd-j.github.io/photo.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"John Alferd Cabalida","alternateName":"Alferd","url":"https://alferd-j.github.io/","image":"https://alferd-j.github.io/photo.jpg","jobTitle":"Virtual Assistant","email":"mailto:alferd.jogn@gmail.com","address":{"@type":"PostalAddress","addressLocality":"Cagayan De Oro","addressCountry":"PH"},"alumniOf":"Liceo de Cagayan University","sameAs":["https://github.com/alferd-J"]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Bebas+Neue&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<script>
+/* =========================================================
+   ✏️  EDIT YOUR INFO HERE — everything on the page comes from this.
+   Save the file and refresh to see changes.
+   Leave a link as "" to hide that button/card.
+   ========================================================= */
+const ME = {
+  logo: "JA",                                   // letters in the glowing logo
+  firstName: "John Alferd",
+  lastName: "Cabalida",
+  nickname: "Alferd",
+  roles: ["Virtual Assistant", "Customer Support", "Bookkeeping Support", "Data Entry Specialist", "Web Developer"],
+  tagline: "No problem left unsolved — I find the fix and get it done. Reliable, organized, and quick to learn.",
+  photo: "photo.jpg",                            // main photo (same folder). Empty = shows logo
+  aboutPhoto: "photo2.jpg",                      // photo in the About section. Empty = hidden
+  badge: "Virtual Assistant",
+  location: "Cagayan De Oro, Philippines",
+  email: "alferd.jogn@gmail.com",
+  github: "https://github.com/alferd-J",
+  linkedin: "",                                  // e.g. "https://linkedin.com/in/yourname"
+  whatsapp: "",                                  // e.g. "https://wa.me/639XXXXXXXXX"
+  facebook: "",
+  onlinejobs: "",                                // your OnlineJobs.ph profile link
+  cv: "",                                        // e.g. "resume.pdf" (put the PDF in the same folder)
+
+  about: "I'm a BSIT student at Liceo de Cagayan University who helps businesses stay organized and run smoothly. From answering customers to keeping records clean and fixing tech issues, I take care of the work so you can focus on growing.",
+  stats: [
+    { num: "4+",   label: "Projects built" },
+    { num: "6",    label: "VA services" },
+    { num: "100%", label: "Commitment" }
+  ],
+
+  services: [
+    { icon: "fa-headset",          title: "Customer Service / BPO", text: "Chat & email support, answering inquiries, handling orders and ticket updates." },
+    { icon: "fa-clipboard-list",   title: "Admin & Data Entry",     text: "Encoding, file organizing, scheduling, inbox and calendar management." },
+    { icon: "fa-calculator",       title: "Bookkeeping Support",    text: "Recording sales & expenses, invoices, spreadsheets and simple reports." },
+    { icon: "fa-magnifying-glass", title: "Research",               text: "Online research, lead lists, product and price lists." },
+    { icon: "fa-hashtag",          title: "Social Media & Content", text: "Scheduling posts, simple graphics and basic video editing." },
+    { icon: "fa-code",             title: "Tech & Web",             text: "Website updates, simple websites, database work and tech support." }
+  ],
+
+  projects: [
+    { title: "Church Sacrament Record System", text: "Desktop app for baptism, confirmation and marriage records with printable certificates (PDF + QR code).", tags: ["Java", "JavaFX", "MySQL"], link: "https://github.com/alferd-J/Church-Sacrament-Record-System", live: "", image: "csrs.jpg" },
+    { title: "WALK Apparel",                   text: "Online store website for a clothing brand with a product database.",                                  tags: ["HTML", "CSS", "JavaScript", "MySQL"], link: "https://github.com/alferd-J/walk", live: "https://alferd-j.github.io/walk/", image: "walk.jpg" },
+    { title: "Greentech",                      text: "Farm-to-table website connecting local farmers with buyers.",                                        tags: ["HTML", "CSS"], link: "https://github.com/alferd-J/greentech", live: "https://alferd-j.github.io/greentech/", image: "greentech.jpg" },
+    { title: "CampusWear", short: "CW",         text: "Desktop app for buying and selling school uniforms — official, preloved and made-to-order, with daily deals and tailoring.",                                     tags: ["Java", "JavaFX", "OOP"], link: "https://github.com/alferd-J/MY-PROJECT", live: "", image: "campuswear.jpg" }
+  ],
+
+  tools: ["Microsoft Office", "Excel", "Google Workspace", "Canva", "Figma", "HTML", "CSS", "JavaScript", "Java", "MySQL"],
+
+  why: [
+    { icon: "fa-clock",       title: "Reliable",     text: "I meet deadlines and keep you updated." },
+    { icon: "fa-people-group",title: "Team player",  text: "Real teamwork experience through the SPES program." },
+    { icon: "fa-bolt",        title: "Fast learner", text: "As an IT student, I pick up new software quickly." },
+    { icon: "fa-shield-halved",title: "Accurate",    text: "I've built record systems — I value clean, correct data." }
+  ]
+};
+</script>
+
+<style>
+:root{
+  --bg:#0a0705; --bg2:#120c08; --card:#16100b; --line:#2a1d13;
+  --orange:#ff6a1a; --orange2:#ff9a3c; --glow:rgba(255,106,26,.45);
+  --text:#f4ece6; --muted:#a8968a;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'Poppins',sans-serif;overflow-x:hidden;line-height:1.6}
+body.loading{overflow:hidden}
+a{color:inherit;text-decoration:none}
+::selection{background:var(--orange);color:#000}
+::-webkit-scrollbar{width:8px}::-webkit-scrollbar-track{background:var(--bg)}::-webkit-scrollbar-thumb{background:var(--orange);border-radius:8px}
+
+/* background glow */
+.bg-glow{position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:radial-gradient(600px 400px at 15% 10%,rgba(255,106,26,.10),transparent 70%),
+             radial-gradient(700px 500px at 90% 60%,rgba(255,106,26,.07),transparent 70%)}
+.cursor-glow{position:fixed;width:420px;height:420px;border-radius:50%;pointer-events:none;z-index:0;
+  background:radial-gradient(circle,rgba(255,106,26,.12),transparent 65%);transform:translate(-50%,-50%);transition:opacity .3s}
+
+/* ---------- LOADER ---------- */
+#loader{position:fixed;inset:0;background:#050302;z-index:999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;transition:opacity .8s ease,visibility .8s}
+#loader.hide{opacity:0;visibility:hidden}
+.loader-logo{font-family:'Bebas Neue',sans-serif;font-size:110px;line-height:1;color:var(--orange);
+  text-shadow:0 0 25px var(--glow),0 0 60px var(--glow);animation:pulse 1.6s ease-in-out infinite;opacity:0;animation-delay:.2s}
+.loader-name{font-family:'Bebas Neue',sans-serif;letter-spacing:12px;font-size:38px;color:var(--orange2);opacity:0;animation:fadeUp .9s .9s forwards}
+.loader-sub{font-size:11px;letter-spacing:6px;color:var(--muted);text-transform:uppercase;opacity:0;animation:fadeUp .9s 1.3s forwards}
+.loader-bar{width:180px;height:2px;background:var(--line);border-radius:2px;overflow:hidden;margin-top:10px}
+.loader-bar span{display:block;height:100%;width:0;background:var(--orange);box-shadow:0 0 10px var(--orange);animation:load 2.2s ease forwards}
+@keyframes pulse{0%{opacity:.0;transform:scale(.9)}30%{opacity:1;transform:scale(1)}100%{opacity:1;filter:brightness(1.25)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes load{to{width:100%}}
+
+/* ---------- NAV ---------- */
+nav{position:fixed;top:18px;left:50%;transform:translateX(-50%);z-index:50;width:min(1100px,92%);
+  display:flex;align-items:center;justify-content:space-between;padding:10px 14px 10px 18px;
+  background:rgba(18,12,8,.75);backdrop-filter:blur(14px);border:1px solid rgba(255,106,26,.35);border-radius:60px;
+  box-shadow:0 0 25px rgba(255,106,26,.15)}
+.nav-logo{font-family:'Bebas Neue',sans-serif;font-size:30px;color:var(--orange);text-shadow:0 0 12px var(--glow);letter-spacing:1px}
+.nav-links{display:flex;gap:6px;list-style:none}
+.nav-links a{padding:8px 16px;border-radius:30px;font-size:14px;color:var(--muted);transition:.3s}
+.nav-links a:hover,.nav-links a.active{color:#fff;background:rgba(255,106,26,.15);box-shadow:inset 0 0 0 1px rgba(255,106,26,.4)}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 24px;border-radius:40px;font-weight:600;font-size:14px;cursor:pointer;border:none;transition:.3s;font-family:inherit}
+.btn-primary{background:linear-gradient(135deg,var(--orange),#e14d00);color:#fff;box-shadow:0 0 20px var(--glow)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 0 35px var(--glow)}
+.btn-ghost{border:1px solid rgba(255,255,255,.25);color:#fff;background:transparent}
+.btn-ghost:hover{border-color:var(--orange);color:var(--orange)}
+.nav .btn{padding:9px 20px}
+.menu-btn{display:none;background:none;border:none;color:#fff;font-size:22px;cursor:pointer}
+
+/* ---------- LAYOUT ---------- */
+section{position:relative;z-index:1;padding:110px 6%;max-width:1200px;margin:0 auto}
+.label{display:inline-block;font-size:12px;letter-spacing:4px;text-transform:uppercase;color:var(--orange);margin-bottom:12px}
+.label::before{content:"";display:inline-block;width:28px;height:1px;background:var(--orange);vertical-align:middle;margin-right:10px}
+h2.title{font-size:clamp(30px,4.5vw,48px);font-weight:700;line-height:1.15;margin-bottom:16px}
+h2.title span{color:var(--orange)}
+.sub{color:var(--muted);max-width:600px}
+
+/* reveal animation */
+.reveal{opacity:0;transform:translateY(40px);transition:opacity .9s ease,transform .9s ease}
+.reveal.show{opacity:1;transform:none}
+
+/* ---------- HERO ---------- */
+#home{min-height:100vh;display:grid;grid-template-columns:1.2fr 1fr;align-items:center;gap:50px;padding-top:140px}
+.hi{color:var(--muted);font-size:16px}
+.hero-name{font-size:clamp(44px,7vw,86px);font-weight:800;line-height:1.02;margin:6px 0 4px;
+  background:linear-gradient(90deg,var(--orange),var(--orange2));-webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 0 22px rgba(255,106,26,.35))}
+.hero-last{font-size:clamp(28px,4vw,46px);font-weight:700;color:#fff;line-height:1.1}
+.nick{color:var(--muted);font-size:14px;margin:4px 0 14px}
+.role{font-size:clamp(20px,2.6vw,28px);font-weight:600;min-height:42px}
+.role .typed{color:var(--orange)}
+.role .caret{display:inline-block;width:2px;height:1em;background:var(--orange);margin-left:3px;vertical-align:-3px;animation:blink .8s infinite}
+@keyframes blink{50%{opacity:0}}
+.tagline{color:var(--muted);max-width:520px;margin:14px 0 22px}
+.socials{display:flex;gap:10px;margin-bottom:26px}
+.socials a{width:40px;height:40px;border-radius:10px;display:grid;place-items:center;background:var(--card);border:1px solid var(--line);color:var(--orange);transition:.3s}
+.socials a:hover{background:var(--orange);color:#fff;box-shadow:0 0 18px var(--glow);transform:translateY(-3px)}
+.hero-btns{display:flex;gap:12px;flex-wrap:wrap}
+.loc{margin-top:22px;font-size:13px;color:var(--muted)}
+.loc i{color:var(--orange);margin-right:6px}
+
+.photo-wrap{position:relative;justify-self:center;width:min(360px,80vw);aspect-ratio:4/5}
+.photo-card{position:absolute;inset:0;border-radius:26px;overflow:hidden;border:2px solid var(--orange);
+  box-shadow:0 0 40px rgba(255,106,26,.35),inset 0 0 60px rgba(255,106,26,.15);
+  background:radial-gradient(circle at 50% 35%,#3a1a07,#120a05 70%);display:grid;place-items:center;transform:rotate(3deg);transition:transform .5s}
+.photo-wrap:hover .photo-card{transform:rotate(0) scale(1.02)}
+.photo-card img{width:100%;height:100%;object-fit:cover;object-position:62% 40%}
+.photo-card .mono{font-family:'Bebas Neue',sans-serif;font-size:150px;color:var(--orange);text-shadow:0 0 30px var(--glow),0 0 70px var(--glow)}
+.photo-badge{position:absolute;bottom:-16px;left:50%;transform:translateX(-50%);white-space:nowrap;
+  background:rgba(10,7,5,.92);border:1px solid var(--orange);padding:8px 18px;border-radius:30px;font-size:13px;font-weight:500;
+  box-shadow:0 0 18px var(--glow)}
+.photo-badge i{color:var(--orange);margin-right:6px}
+.ring{position:absolute;inset:-26px;border:1px dashed rgba(255,106,26,.3);border-radius:36px;animation:spin 30s linear infinite;z-index:-1}
+@keyframes spin{to{transform:rotate(360deg)}}
+.scroll-hint{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);font-size:11px;letter-spacing:3px;color:var(--muted);text-align:center}
+.scroll-hint span{display:block;width:1px;height:40px;margin:8px auto 0;background:linear-gradient(var(--orange),transparent);animation:drop 1.6s infinite}
+@keyframes drop{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* ---------- ABOUT ---------- */
+.about-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:50px;align-items:center}
+.about-photo{border-radius:22px;overflow:hidden;border:1px solid rgba(255,106,26,.45);box-shadow:0 0 30px rgba(255,106,26,.2);margin-bottom:16px;aspect-ratio:3/2}
+.about-photo img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(.9) contrast(1.05)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px 10px;text-align:center}
+.stat b{display:block;font-size:34px;color:var(--orange);text-shadow:0 0 16px var(--glow)}
+.stat small{color:var(--muted);font-size:12px}
+
+/* ---------- CARDS ---------- */
+.grid{display:grid;gap:20px;margin-top:44px}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g2{grid-template-columns:repeat(2,1fr)}
+.g4{grid-template-columns:repeat(4,1fr)}
+.card{position:relative;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:28px;overflow:hidden;transition:.4s}
+.card::before{content:"";position:absolute;inset:0;background:radial-gradient(400px circle at var(--mx,50%) var(--my,0%),rgba(255,106,26,.14),transparent 45%);opacity:0;transition:.4s}
+.card:hover{border-color:rgba(255,106,26,.55);transform:translateY(-6px);box-shadow:0 10px 40px rgba(255,106,26,.12)}
+.card:hover::before{opacity:1}
+.card .ic{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;font-size:20px;color:var(--orange);
+  background:rgba(255,106,26,.1);border:1px solid rgba(255,106,26,.3);margin-bottom:18px}
+.card h3{font-size:18px;margin-bottom:8px;position:relative}
+.card p{color:var(--muted);font-size:14px;position:relative}
+
+/* projects */
+.proj-img{height:180px;border-radius:14px;margin-bottom:18px;background:linear-gradient(135deg,#2a1307,#0f0805);border:1px solid var(--line);
+  display:grid;place-items:center;overflow:hidden;position:relative}
+.proj-img img{width:100%;height:100%;object-fit:cover;object-position:top;transition:transform .6s}
+.card:hover .proj-img img{transform:scale(1.05)}
+.proj-img .ph{font-family:'Bebas Neue',sans-serif;font-size:56px;color:rgba(255,106,26,.55);text-shadow:0 0 20px var(--glow)}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 18px;position:relative}
+.tags span{font-size:12px;padding:4px 12px;border-radius:20px;background:rgba(255,106,26,.08);border:1px solid rgba(255,106,26,.3);color:var(--orange2)}
+.proj-links{display:flex;align-items:center;gap:18px;flex-wrap:wrap;position:relative}
+.proj-links .btn{padding:9px 18px;font-size:13px}
+.proj-link{font-size:14px;font-weight:600;color:var(--orange);position:relative}
+.proj-link i{transition:.3s}.proj-link:hover i{transform:translateX(5px)}
+
+/* tools marquee */
+.marquee{overflow:hidden;margin-top:40px;mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+.track{display:flex;gap:14px;width:max-content;animation:scroll 28s linear infinite}
+.track span{padding:12px 24px;border-radius:40px;border:1px solid var(--line);background:var(--card);white-space:nowrap;font-size:15px}
+.track span i{color:var(--orange);margin-right:8px}
+@keyframes scroll{to{transform:translateX(-50%)}}
+
+/* contact */
+.contact-card{display:flex;gap:16px;align-items:center}
+.contact-card .ic{margin:0;flex-shrink:0}
+.contact-card h3{margin:0}
+.center{text-align:center}.center .sub{margin:0 auto}
+.cta{margin-top:34px;text-align:center}
+
+/* big footer */
+.big{position:relative;z-index:1;text-align:center;padding:80px 5% 40px;border-top:1px solid var(--line);overflow:hidden}
+.big small{letter-spacing:6px;color:var(--muted);font-size:12px;text-transform:uppercase}
+.big h2{font-family:'Bebas Neue',sans-serif;font-size:clamp(70px,16vw,220px);line-height:.9;margin:10px 0 20px;
+  background:linear-gradient(180deg,var(--orange2),var(--orange) 50%,rgba(255,106,26,.05));-webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 0 30px rgba(255,106,26,.25))}
+.foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;color:var(--muted);font-size:13px;margin-top:30px;max-width:1100px;margin-inline:auto}
+
+/* ---------- RESPONSIVE ---------- */
+@media(max-width:900px){
+  #home,.about-grid{grid-template-columns:1fr;text-align:center}
+  #home{padding-top:130px}
+  .tagline,.sub{margin-inline:auto}
+  .socials,.hero-btns{justify-content:center}
+  .photo-wrap{order:-1;width:min(280px,70vw)}
+  .g3,.g4{grid-template-columns:repeat(2,1fr)}
+  .scroll-hint{display:none}
+}
+@media(max-width:700px){
+  .nav-links{position:absolute;top:70px;left:0;right:0;flex-direction:column;background:rgba(18,12,8,.97);border:1px solid rgba(255,106,26,.35);
+    border-radius:20px;padding:12px;display:none}
+  .nav-links.open{display:flex}
+  .menu-btn{display:block}
+  nav .btn{display:none}
+  .g3,.g2,.g4{grid-template-columns:1fr}
+  .stats{grid-template-columns:repeat(3,1fr)}
+  section{padding:80px 6%}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body class="loading">
+
+<div id="loader">
+  <div class="loader-logo" id="loaderLogo"></div>
+  <div class="loader-name" id="loaderName"></div>
+  <div class="loader-sub">Virtual Assistant</div>
+  <div class="loader-bar"><span></span></div>
+</div>
+
+<div class="bg-glow"></div>
+<div class="cursor-glow" id="cursorGlow"></div>
+
+<nav class="nav">
+  <a href="#home" class="nav-logo" id="navLogo"></a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#home" class="active">Home</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="#contact" class="btn btn-primary">Hire Me</a>
+  <button class="menu-btn" id="menuBtn" aria-label="Menu"><i class="fa-solid fa-bars"></i></button>
+</nav>
+
+<!-- HERO -->
+<section id="home">
+  <div class="reveal">
+    <p class="hi">Hi, I'm</p>
+    <h1 class="hero-name" id="firstName"></h1>
+    <div class="hero-last" id="lastName"></div>
+    <p class="nick" id="nick"></p>
+    <div class="role"><span class="typed" id="typed"></span><span class="caret"></span></div>
+    <p class="tagline" id="tagline"></p>
+    <div class="socials" id="socials"></div>
+    <div class="hero-btns">
+      <a href="#contact" class="btn btn-primary"><i class="fa-solid fa-paper-plane"></i> Hire Me</a>
+      <a href="#" class="btn btn-ghost" id="cvBtn"><i class="fa-solid fa-download"></i> Download CV</a>
+    </div>
+    <p class="loc"><i class="fa-solid fa-location-dot"></i><span id="loc"></span></p>
+  </div>
+  <div class="photo-wrap reveal">
+    <div class="ring"></div>
+    <div class="photo-card" id="photoCard"></div>
+    <div class="photo-badge"><i class="fa-solid fa-circle-check"></i><span id="badge"></span></div>
+  </div>
+  <div class="scroll-hint">SCROLL<span></span></div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-grid">
+    <div class="reveal">
+      <span class="label">About me</span>
+      <h2 class="title">Your problem-solver <span>behind the screen</span></h2>
+      <p class="sub" id="aboutText"></p>
+    </div>
+    <div class="reveal"><div class="about-photo" id="aboutPhoto"></div><div class="stats" id="stats"></div></div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="center reveal">
+    <span class="label">What I do</span>
+    <h2 class="title">Services I <span>offer</span></h2>
+    <p class="sub">Flexible support for any business — from customers to records to tech.</p>
+  </div>
+  <div class="grid g3" id="servicesGrid"></div>
+  <div class="marquee reveal"><div class="track" id="tools"></div></div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="center reveal">
+    <span class="label">My work</span>
+    <h2 class="title">Featured <span>projects</span></h2>
+    <p class="sub">Real systems I've built — proof that I learn fast and get things done.</p>
+  </div>
+  <div class="grid g2" id="projectsGrid"></div>
+</section>
+
+<!-- WHY ME -->
+<section id="why">
+  <div class="center reveal">
+    <span class="label">Why me</span>
+    <h2 class="title">Why work <span>with me</span></h2>
+  </div>
+  <div class="grid g4" id="whyGrid"></div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="center reveal">
+    <span class="label">Contact</span>
+    <h2 class="title">Let's work <span>together</span></h2>
+    <p class="sub">Have a task, a project or an opening? Reach out through any of these.</p>
+  </div>
+  <div class="grid g2" id="contactGrid"></div>
+  <div class="cta reveal"><a class="btn btn-primary" id="ctaBtn"><i class="fa-solid fa-comments"></i> Start a Conversation</a></div>
+</section>
+
+<footer class="big">
+  <small>The last frame</small>
+  <h2 class="reveal">LET'S WORK</h2>
+  <a href="#contact" class="btn btn-primary">Get in touch <i class="fa-solid fa-arrow-right"></i></a>
+  <div class="foot">
+    <span id="copy"></span>
+    <span>Built with <i class="fa-solid fa-heart" style="color:var(--orange)"></i> in the Philippines</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+  // text
+  $('loaderLogo').textContent = ME.logo;
+  $('loaderName').textContent = (ME.firstName.split(' ')[0] || ME.nickname).toUpperCase();
+  $('navLogo').textContent = ME.logo;
+  $('firstName').textContent = ME.firstName;
+  $('lastName').textContent = ME.lastName;
+  $('nick').textContent = ME.nickname ? `(${ME.nickname})` : '';
+  $('tagline').textContent = ME.tagline;
+  $('badge').textContent = ME.badge;
+  $('loc').textContent = ME.location;
+  $('aboutText').textContent = ME.about;
+  $('copy').textContent = `© ${new Date().getFullYear()} ${ME.firstName} ${ME.lastName}`;
+  document.title = `${ME.firstName} ${ME.lastName} | ${ME.badge}`;
+
+  // photo
+  $('photoCard').innerHTML = ME.photo ? `<img src="${esc(ME.photo)}" alt="${esc(ME.firstName)}">` : `<div class="mono">${esc(ME.logo)}</div>`;
+
+  if (ME.aboutPhoto) $('aboutPhoto').innerHTML = `<img src="${esc(ME.aboutPhoto)}" alt="${esc(ME.firstName)}">`; else $('aboutPhoto').style.display='none';
+
+  // CV
+  if (ME.cv) { $('cvBtn').href = ME.cv; $('cvBtn').setAttribute('download',''); } else { $('cvBtn').style.display = 'none'; }
+
+  // socials
+  const links = [
+    ['email', ME.email && 'mailto:' + ME.email, 'fa-solid fa-envelope', 'Email', 'Send me an email anytime'],
+    ['linkedin', ME.linkedin, 'fa-brands fa-linkedin-in', 'LinkedIn', 'Connect and discuss opportunities'],
+    ['github', ME.github, 'fa-brands fa-github', 'GitHub', 'Explore my projects and code'],
+    ['whatsapp', ME.whatsapp, 'fa-brands fa-whatsapp', 'WhatsApp', 'Quick chat about your project'],
+    ['facebook', ME.facebook, 'fa-brands fa-facebook-f', 'Facebook', 'Message me on Facebook'],
+    ['onlinejobs', ME.onlinejobs, 'fa-solid fa-briefcase', 'OnlineJobs.ph', 'See my OnlineJobs.ph profile']
+  ].filter(l => l[1]);
+  $('socials').innerHTML = links.map(l => `<a href="${esc(l[1])}" target="_blank" rel="noopener" aria-label="${l[3]}"><i class="${l[2]}"></i></a>`).join('');
+  $('contactGrid').innerHTML = links.map(l => `
+    <a class="card contact-card reveal" href="${esc(l[1])}" target="_blank" rel="noopener">
+      <div class="ic"><i class="${l[2]}"></i></div>
+      <div><h3>${l[3]}</h3><p>${l[0]==='email' ? esc(ME.email) : l[4]}</p></div>
+    </a>`).join('');
+  $('ctaBtn').href = ME.email ? 'mailto:' + ME.email : '#';
+
+  // stats
+  $('stats').innerHTML = ME.stats.map(s => `<div class="stat"><b>${esc(s.num)}</b><small>${esc(s.label)}</small></div>`).join('');
+
+  // services
+  $('servicesGrid').innerHTML = ME.services.map(s => `
+    <div class="card reveal"><div class="ic"><i class="fa-solid ${s.icon}"></i></div><h3>${esc(s.title)}</h3><p>${esc(s.text)}</p></div>`).join('');
+
+  // tools marquee (doubled for seamless loop)
+  const t = ME.tools.map(x => `<span><i class="fa-solid fa-circle-check"></i>${esc(x)}</span>`).join('');
+  $('tools').innerHTML = t + t;
+
+  // projects
+  $('projectsGrid').innerHTML = ME.projects.map(p => `
+    <div class="card reveal">
+      <div class="proj-img">${p.image ? `<img src="${esc(p.image)}" alt="${esc(p.title)}">` : `<div class="ph">${esc(p.short || p.title.split(' ').map(w=>w[0]).join('').slice(0,3))}</div>`}</div>
+      <h3>${esc(p.title)}</h3><p>${esc(p.text)}</p>
+      <div class="tags">${p.tags.map(x => `<span>${esc(x)}</span>`).join('')}</div>
+      <div class="proj-links">
+        ${p.live ? `<a class="btn btn-primary" href="${esc(p.live)}" target="_blank" rel="noopener"><i class="fa-solid fa-globe"></i> Visit website</a>` : ''}
+        ${p.link ? `<a class="proj-link" href="${esc(p.link)}" target="_blank" rel="noopener">${p.live ? 'View code' : 'View project'} <i class="fa-solid fa-arrow-right"></i></a>` : ''}
+      </div>
+    </div>`).join('');
+
+  // why
+  $('whyGrid').innerHTML = ME.why.map(w => `
+    <div class="card reveal"><div class="ic"><i class="fa-solid ${w.icon}"></i></div><h3>${esc(w.title)}</h3><p>${esc(w.text)}</p></div>`).join('');
+
+  // loader
+  window.addEventListener('load', () => setTimeout(() => {
+    $('loader').classList.add('hide'); document.body.classList.remove('loading');
+  }, 2500));
+
+  // typing effect
+  let r = 0, c = 0, del = false;
+  (function type(){
+    const word = ME.roles[r] || '';
+    $('typed').textContent = word.slice(0, c);
+    if (!del && c < word.length) c++;
+    else if (del && c > 0) c--;
+    else if (!del) { del = true; return setTimeout(type, 1600); }
+    else { del = false; r = (r + 1) % ME.roles.length; }
+    setTimeout(type, del ? 45 : 90);
+  })();
+
+  // reveal on scroll
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('show'); io.unobserve(e.target); } }), { threshold: .12 });
+  document.querySelectorAll('.reveal').forEach((el, i) => { el.style.transitionDelay = (i % 4) * 0.08 + 's'; io.observe(el); });
+
+  // active nav link
+  const navA = [...document.querySelectorAll('.nav-links a')];
+  const secs = navA.map(a => document.querySelector(a.getAttribute('href')));
+  window.addEventListener('scroll', () => {
+    const y = scrollY + 200;
+    secs.forEach((s, i) => { if (s && s.offsetTop <= y && s.offsetTop + s.offsetHeight > y) { navA.forEach(a => a.classList.remove('active')); navA[i].classList.add('active'); } });
+  });
+
+  // mobile menu
+  $('menuBtn').onclick = () => $('navLinks').classList.toggle('open');
+  navA.forEach(a => a.onclick = () => $('navLinks').classList.remove('open'));
+
+  // cursor glow + card spotlight
+  const g = $('cursorGlow');
+  window.addEventListener('mousemove', e => { g.style.left = e.clientX + 'px'; g.style.top = e.clientY + 'px'; });
+  document.addEventListener('mousemove', e => {
+    document.querySelectorAll('.card').forEach(card => {
+      const b = card.getBoundingClientRect();
+      card.style.setProperty('--mx', (e.clientX - b.left) + 'px');
+      card.style.setProperty('--my', (e.clientY - b.top) + 'px');
+    });
+  });
+})();
+</script>
+</body>
+</html>
