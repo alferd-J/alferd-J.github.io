@@ -62,12 +62,14 @@ const ME = {
     { icon: "fa-code",             title: "Tech & Web",             text: "Website updates, simple websites, database work and tech support." }
   ],
 
+  // group: "web" = Websites, "system" = Systems & Apps, "network" = Networking
   projects: [
-    { title: "Camiguin Travel Website",        text: "Modern travel site for Camiguin Island with 3D photo cards, a destination carousel, drone video and tour package pricing.", tags: ["Flutter", "Dart", "Web"], link: "https://github.com/alferd-J/Camiguin-Travel-Website", live: "", image: "camiguin.jpg" },
-    { title: "Church Sacrament Record System", text: "Desktop app for baptism, confirmation and marriage records with printable certificates (PDF + QR code).", tags: ["Java", "JavaFX", "MySQL"], link: "https://github.com/alferd-J/Church-Sacrament-Record-System", live: "", image: "csrs.jpg" },
-    { title: "WALK Apparel",                   text: "Online store website for a clothing brand with a product database.",                                  tags: ["HTML", "CSS", "JavaScript", "MySQL"], link: "https://github.com/alferd-J/walk", live: "https://alferd-j.github.io/walk/", image: "walk.jpg" },
-    { title: "Greentech",                      text: "Farm-to-table website connecting local farmers with buyers.",                                        tags: ["HTML", "CSS"], link: "https://github.com/alferd-J/greentech", live: "https://alferd-j.github.io/greentech/", image: "greentech.jpg" },
-    { title: "CampusWear", short: "CW",         text: "Desktop app for buying and selling school uniforms — official, preloved and made-to-order, with daily deals and tailoring.",                                     tags: ["Java", "JavaFX", "OOP"], link: "https://github.com/alferd-J/MY-PROJECT", live: "", image: "campuswear.jpg" }
+    { group: "web", title: "Camiguin Travel Website", text: "Modern travel site for Camiguin Island with 3D photo cards, a destination carousel, drone video and tour package pricing.", tags: ["Flutter", "Dart", "Web"], link: "https://github.com/alferd-J/Camiguin-Travel-Website", live: "https://alferd-j.github.io/Camiguin-Travel-Website/", image: "camiguin.jpg" },
+    { group: "web", title: "WALK Apparel", text: "Online store website for a clothing brand with a product database.", tags: ["HTML", "CSS", "JavaScript", "MySQL"], link: "https://github.com/alferd-J/walk", live: "https://alferd-j.github.io/walk/", image: "walk.jpg" },
+    { group: "web", title: "Greentech", text: "Farm-to-table website connecting local farmers with buyers.", tags: ["HTML", "CSS"], link: "https://github.com/alferd-J/greentech", live: "https://alferd-j.github.io/greentech/", image: "greentech.jpg" },
+    { group: "system", title: "Church Sacrament Record System", text: "Desktop app for baptism, confirmation and marriage records with printable certificates (PDF + QR code).", tags: ["Java", "JavaFX", "MySQL"], link: "https://github.com/alferd-J/Church-Sacrament-Record-System", live: "", image: "csrs.jpg" },
+    { group: "system", title: "CampusWear", text: "Desktop app for buying and selling school uniforms — official, preloved and made-to-order, with daily deals and tailoring.", tags: ["Java", "JavaFX", "OOP"], link: "https://github.com/alferd-J/MY-PROJECT", live: "", image: "campuswear.jpg" },
+    { group: "network", title: "School Network Design", text: "School LAN in Cisco Packet Tracer: router, core + 3 department switches, servers, printers, Wi-Fi and CCTV on 192.168.10.0/24.", tags: ["Cisco", "Packet Tracer", "Networking"], link: "https://github.com/alferd-J/School-Network-Project", live: "", image: "https://raw.githubusercontent.com/alferd-J/School-Network-Project/main/topology.png" }
   ],
 
   tools: ["Microsoft Office", "Excel", "Google Workspace", "Canva", "Figma", "HTML", "CSS", "JavaScript", "Java", "MySQL"],
@@ -205,6 +207,9 @@ h2.title span{color:var(--orange)}
 .card p{color:var(--muted);font-size:14px;position:relative}
 
 /* projects */
+.proj-group{display:flex;align-items:center;gap:12px;font-size:22px;margin:56px 0 -20px}
+.proj-group i{color:var(--orange)}
+.proj-group span{font-size:12px;padding:2px 10px;border-radius:20px;background:rgba(255,106,26,.12);border:1px solid rgba(255,106,26,.35);color:var(--orange2)}
 .proj-img{height:180px;border-radius:14px;margin-bottom:18px;background:linear-gradient(135deg,#2a1307,#0f0805);border:1px solid var(--line);
   display:grid;place-items:center;overflow:hidden;position:relative}
 .proj-img img{width:100%;height:100%;object-fit:cover;object-position:top;transition:transform .6s}
@@ -341,7 +346,7 @@ h2.title span{color:var(--orange)}
     <h2 class="title">Featured <span>projects</span></h2>
     <p class="sub">Real systems I've built — proof that I learn fast and get things done.</p>
   </div>
-  <div class="grid g2" id="projectsGrid"></div>
+  <div id="projectsGrid"></div>
 </section>
 
 <!-- WHY ME -->
@@ -433,7 +438,7 @@ h2.title span{color:var(--orange)}
   $('tools').innerHTML = t + t;
 
   // projects
-  $('projectsGrid').innerHTML = ME.projects.map(p => `
+  const card = p => `
     <div class="card reveal">
       <div class="proj-img">${p.image ? `<img src="${esc(p.image)}" alt="${esc(p.title)}">` : `<div class="ph">${esc(p.short || p.title.split(' ').map(w=>w[0]).join('').slice(0,3))}</div>`}</div>
       <h3>${esc(p.title)}</h3><p>${esc(p.text)}</p>
@@ -442,7 +447,9 @@ h2.title span{color:var(--orange)}
         ${p.live ? `<a class="btn btn-primary" href="${esc(p.live)}" target="_blank" rel="noopener"><i class="fa-solid fa-globe"></i> Visit website</a>` : ''}
         ${p.link ? `<a class="proj-link" href="${esc(p.link)}" target="_blank" rel="noopener">${p.live ? 'View code' : 'View project'} <i class="fa-solid fa-arrow-right"></i></a>` : ''}
       </div>
-    </div>`).join('');
+    </div>`;
+  const groups = [['web','Websites','fa-globe'],['system','Systems & Apps','fa-desktop'],['network','Networking','fa-network-wired']];
+  $('projectsGrid').innerHTML = groups.map(([g,name,icon]) => { const list = ME.projects.filter(p => p.group === g); return list.length ? `<h3 class="proj-group reveal"><i class="fa-solid ${icon}"></i> ${name}<span>${list.length}</span></h3><div class="grid g2">${list.map(card).join('')}</div>` : ''; }).join('');
 
   // why
   $('whyGrid').innerHTML = ME.why.map(w => `
