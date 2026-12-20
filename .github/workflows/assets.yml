@@ -1,0 +1,65 @@
+name: Make portfolio pictures
+
+on:
+  workflow_dispatch:
+  push:
+    paths: ['.github/workflows/assets.yml']
+
+permissions:
+  contents: write
+
+jobs:
+  pictures:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright pillow && python -m playwright install --with-deps chromium
+      - name: Draw network map and screenshot Camiguin site
+        shell: python
+        run: |
+          from playwright.sync_api import sync_playwright
+          from PIL import Image
+          W,H=1400,875; devs=[]
+          def D(i,l,ip,x,y,k): devs.append((i,l,ip,x,y,k))
+          D('r','SCHOOL-R1 Router','192.168.10.1',700,95,'router'); D('ms','MAIN-SW (2960)','Core switch',700,235,'switch')
+          D('cam','CCTV Camera','192.168.10.5',330,235,'cam'); D('ap','SCHOOL_WIFI AP','WPA2 wireless',1070,235,'ap')
+          D('l1','Laptop1','192.168.10.50',990,95,'laptop'); D('l2','Laptop2','192.168.10.51',1150,95,'laptop')
+          D('sa','Admin Dept SW','2960',202,430,'switch'); D('st','Teachers / Employees SW','2960',702,430,'switch'); D('si','IT Dept SW','2960',1202,430,'switch')
+          for i,(l,ip) in enumerate([('Registrar PC','.10'),('Principal PC','.11'),('Accounting PC','.12'),('Admin Printer','.40')]): D('a%d'%i,l,ip,60+i*95,610,'printer' if 'Printer' in l else 'pc')
+          for i,(l,ip) in enumerate([('Teacher PC1','.20'),('Teacher PC2','.21'),('Teacher PC3','.22'),('Teacher PC4','.23'),('Teacher PC5','.24'),('Faculty Printer','.41')]): D('t%d'%i,l,ip,465+i*95,610,'printer' if 'Printer' in l else 'pc')
+          for i,(l,ip) in enumerate([('IT Admin PC','.30'),('Technician PC','.31'),('Main Server','.2 HTTP/FTP'),('Backup Server','.3')]): D('i%d'%i,l,ip,1060+i*95,610,'server' if 'Server' in l else 'pc')
+          pos={d[0]:(d[3],d[4]) for d in devs}
+          links=[('r','ms'),('ms','cam'),('ms','ap'),('ms','sa'),('ms','st'),('ms','si')]+[('sa','a%d'%i) for i in range(4)]+[('st','t%d'%i) for i in range(6)]+[('si','i%d'%i) for i in range(4)]
+          col={'router':'#ff8a3d','switch':'#3fb6ff','pc':'#c9d6e3','printer':'#b8e986','server':'#f5c451','cam':'#ff6b8a','ap':'#8f7cff','laptop':'#c9d6e3'}
+          icon={'router':'&#9673;','switch':'&#8644;','pc':'&#9645;','printer':'&#9113;','server':'&#9636;','cam':'&#9678;','ap':'))','laptop':'&#9649;'}
+          s=[f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" font-family="DejaVu Sans,Arial"><rect width="100%" height="100%" fill="#0b1622"/>']
+          s.append('<g stroke="#16263a">'+''.join(f'<line x1="{x}" y1="0" x2="{x}" y2="{H}"/>' for x in range(0,W,50))+''.join(f'<line x1="0" y1="{y}" x2="{W}" y2="{y}"/>' for y in range(0,H,50))+'</g>')
+          for x,w,t in [(15,385,'ADMIN DEPARTMENT'),(420,565,'TEACHERS / EMPLOYEES'),(1005,380,'IT DEPARTMENT')]:
+              s.append(f'<rect x="{x}" y="355" width="{w}" height="335" rx="18" fill="#0d1d2c" stroke="#3fb6ff" stroke-opacity=".35" stroke-dasharray="6 6"/><text x="{x+16}" y="380" fill="#3fb6ff" font-size="13" font-weight="700" letter-spacing="2">{t}</text>')
+          for a,b in links: (x1,y1),(x2,y2)=pos[a],pos[b]; s.append(f'<line x1="{x1}" y1="{y1}" x2="{x2}" y2="{y2}" stroke="#4a7fa8" stroke-width="2.2"/>')
+          for a,b in [('ap','l1'),('ap','l2')]: (x1,y1),(x2,y2)=pos[a],pos[b]; s.append(f'<line x1="{x1}" y1="{y1}" x2="{x2}" y2="{y2}" stroke="#8f7cff" stroke-width="2" stroke-dasharray="5 6"/>')
+          for i,l,ip,x,y,k in devs:
+              big=k in('router','switch','ap','cam'); r=34 if big else 25; c=col[k]; ly=y+r+20
+              s.append(f'<circle cx="{x}" cy="{y}" r="{r}" fill="#0f2233" stroke="{c}" stroke-width="2.5"/><text x="{x}" y="{y+7}" text-anchor="middle" fill="{c}" font-size="{22 if big else 18}" font-weight="700">{icon[k]}</text>')
+              if k=='switch': s.append(f'<rect x="{x-len(l)*4.2-8}" y="{ly-15}" width="{len(l)*8.4+16}" height="40" rx="6" fill="#0b1622"/>')
+              s.append(f'<text x="{x}" y="{ly}" text-anchor="middle" fill="#e8f1f8" font-size="{14 if big else 12}" font-weight="600">{l}</text><text x="{x}" y="{ly+17}" text-anchor="middle" fill="#7fa3bf" font-size="12">{ip}</text>')
+          s.append('<text x="40" y="60" fill="#fff" font-size="30" font-weight="800">School Network Design</text><text x="40" y="88" fill="#7fa3bf" font-size="15">Cisco Packet Tracer · LAN 192.168.10.0/24 · gateway 192.168.10.1</text>')
+          s.append(f'<text x="{W-40}" y="{H-33}" text-anchor="end" fill="#7fa3bf" font-size="13">4 switches · 10 PCs · 2 laptops · 2 servers · 2 printers · CCTV</text></svg>')
+          open('topology.svg','w').write(''.join(s))
+          with sync_playwright() as p:
+              b=p.chromium.launch(); pg=b.new_page(viewport={'width':1400,'height':875})
+              pg.goto('file://'+__import__('os').path.abspath('topology.svg')); pg.wait_for_timeout(500); pg.screenshot(path='topology.png')
+              pg=b.new_page(viewport={'width':1440,'height':900})
+              pg.goto('https://alferd-j.github.io/Camiguin-Travel-Website/',timeout=90000); pg.wait_for_timeout(15000); pg.screenshot(path='cam.png')
+          im=Image.open('cam.png').convert('RGB'); im.thumbnail((1400,1400)); im.save('camiguin.jpg',quality=86)
+          __import__('os').remove('cam.png'); __import__('os').remove('topology.svg')
+      - name: Save pictures
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add camiguin.jpg topology.png
+          git commit -m "Add Camiguin screenshot and network map" || echo "nothing to commit"
+          git push
